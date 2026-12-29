@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۶</title>
+  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۷</title>
+<style>
+header:has(#appMenu){position:relative}#brandRow{padding-left:52px}#appMenu:not([open]){margin:0}#appMenu>summary#gear{display:grid;place-items:center;position:absolute;left:14px;top:16px;width:44px;height:44px;padding:0;font:28px Arial;list-style:none}#gear::-webkit-details-marker{display:none}#appMenu[open]>#gear{background:#254bc3;color:white}header nav:has([data-main-tab=plot]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}header nav .main-tab-btn{padding-inline:2px;flex-wrap:wrap;font-size:12px}main.hidden{display:none!important}
+#tab-plot{background:white;padding:16px;border-radius:22px;color:#193261}#plotKeys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;direction:ltr}#tab-plot button{border-radius:10px;padding:9px 2px;background:#eef4ff;color:#234bbc;font-weight:bold}#plotExpr,#pdfName{border:1px solid #93b8fa;border-radius:10px;padding:10px;width:100%;background:white;box-sizing:border-box;margin:8px 0}#tab-plot canvas{width:100%;direction:ltr}#tab-plot #drawPlot{background:#244ec5;color:white;width:100%;margin:8px 0}
+</style>
 <style>
 #appMenu{margin-top:12px;font-size:14px;color:#23365f;line-height:1.95}#appMenu summary{cursor:pointer;padding:10px 14px;font-weight:bold;border-radius:14px;background:#eef4ff;color:#234bbc}#appMenu>summary{width:fit-content;margin-right:auto}#appMenu>details,#appMenu>button{margin-top:9px}#appMenu strong{overflow-wrap:anywhere}#mathInput{display:block!important;width:100%!important;min-width:0;max-width:100%;box-sizing:border-box;min-height:84px;overflow-x:auto;direction:ltr;background:#f9fbff;border:2px solid #93b8fa}#tab-engineering label{display:block;color:#334a77;font-size:13px;line-height:1.8}#tab-engineering input{margin-top:4px}
 </style>
@@ -73,15 +77,16 @@ async function saveReport(format,q,d,status){
  document.fonts.ready.then(fit);window.onbeforeprint=fit;window.onresize=fit;
  <\/script></body></html>`;
  const content=format==='txt'?'\ufeff'+lines.join('\r\n'):html;
- const name='MathSolve-'+Date.now();
- msg.textContent=format==='pdf'?'در پنجرهٔ چاپ، «ذخیره به‌صورت PDF» و کاغذ A4 را انتخاب کنید.':'';
+ const name=format==='pdf'?document.getElementById('pdfName').value.trim().replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').trim():'MathSolve-'+Date.now();
+ if(!name||/^\.+$/.test(name)){msg.textContent='نام فایل PDF را وارد کنید.';return}
+ msg.textContent=format==='pdf'?'نام پیشنهادی: '+name+'.pdf — در پنجرهٔ چاپ، «ذخیره به‌صورت PDF» و کاغذ A4 را انتخاب کنید.':'';
  if(window.Capacitor?.isNativePlatform()){
   const plugin=Capacitor.registerPlugin? (window.reportBridge??=Capacitor.registerPlugin('Report')):Capacitor.Plugins.Report;
-  const r=await plugin.save({format,content,name});if(r.saved)msg.textContent='فایل ذخیره شد.';return;
+  const r=await plugin.save({format,content,name});if(r?.saved)msg.textContent='فایل ذخیره شد.';return;
  }
  if(format==='pdf'){
   const w=window.open('','_blank');if(!w)throw Error('اجازهٔ باز شدن پنجرهٔ چاپ را بدهید.');
-  w.document.write(html);w.document.close();await w.document.fonts.ready;w.focus();w.print();return;
+  w.document.write(html);w.document.close();w.document.title=name;await w.document.fonts.ready;w.focus();w.print();return;
  }
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:format==='txt'?'text/plain':'text/html'}));a.download=name+'.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  }catch(e){msg.textContent='ذخیره انجام نشد: '+e.message}
@@ -265,7 +270,7 @@ async function saveReport(format,q,d,status){
 
     <!-- Header -->
     <header class="bg-white/95 backdrop-blur rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="brandRow" class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md font-bold text-2xl shrink-0">
             <img src="ead.png" width="48" height="48" alt="EAD">
@@ -273,7 +278,7 @@ async function saveReport(format,q,d,status){
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">حل‌کننده گام‌به‌گام ریاضی</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm" dir="ltr">EAD-V3.6</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm" dir="ltr">EAD-V3.7</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">از صورت سؤال تا جواب نهایی، همراه با توضیح مراحل حل</p>
           </div>
@@ -281,7 +286,7 @@ async function saveReport(format,q,d,status){
 
       </div>
       <details id="appMenu">
-        <summary>⚙ تنظیمات برنامه</summary>
+        <summary id="gear" aria-label="تنظیمات برنامه" title="تنظیمات برنامه">⚙︎</summary>
         <button id="openSettingsBtn" type="button" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
           <span id="headerKeyDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
           کلید API، مدل و تنظیمات اتصال
@@ -308,6 +313,7 @@ async function saveReport(format,q,d,status){
         <button data-main-tab="engineering" class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
           ریاضیات مهندسی
         </button>
+        <button data-main-tab="plot" class="main-tab-btn py-2.5 rounded-xl font-bold">رسم نمودار</button>
         <button data-main-tab="history" class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
           تاریخچه محاسبات
           <span id="historyCountBadge" class="px-2 py-0.5 text-[11px] rounded-full bg-slate-200 text-slate-700 font-bold">۰</span>
@@ -515,6 +521,7 @@ async function saveReport(format,q,d,status){
       </section>
       <div id="reportTools" hidden style="padding:14px;background:#eef4ff;border-radius:16px">
             <b>ذخیرهٔ پاسخ</b>
+            <label style="display:block;margin-top:10px">نام فایل PDF (بدون پسوند)<input dir="auto" id="pdfName" maxlength="80" value="MathSolve" placeholder="نام فایل"></label>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
               <button type="button" data-save="pdf">چاپ و PDF · A4</button>
 
@@ -527,6 +534,58 @@ async function saveReport(format,q,d,status){
     </main>
 
     <!-- ==================== TAB 2: ENGINEERING MATH ==================== -->
+    <main id="tab-plot" class="hidden">
+      <label>تابع y = f(x) • زاویه‌ها برحسب رادیان<input id="plotExpr" dir="ltr" inputmode="none" readonly value="sin(x)"></label>
+      <div id="plotKeys"></div>
+      <button id="drawPlot">رسم نمودار</button>
+      <div id="plotNote" role="status"></div>
+      <canvas width="720" height="600" aria-label="نمودار تابع"></canvas>
+      <div style="display:flex;justify-content:space-around"><button data-scale="0.5">بزرگ‌نمایی</button><button data-scale="2">کوچک‌نمایی</button><button data-scale="0">بازنشانی</button></div>
+    </main>
+    <script>
+    (()=>{
+      const panel=document.querySelector('#tab-plot'),field=panel.querySelector('input'),canvas=panel.querySelector('canvas'),c=canvas.getContext('2d'),note=panel.querySelector('#plotNote');
+      let range=6;
+      const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp};
+      function parse(s){
+        if(!s||s.length>150)throw Error();
+        let i=0;
+        function expr(min=0){
+          let a,token=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+|sin|cos|tan|sqrt|abs|ln|log|exp|pi|x|e|[()+-])/ )?.[0];
+          if(!token)throw Error(); i+=token.length;
+          if(token==='-'||token==='+'){const v=expr(3);a=x=>token==='-'?-v(x):v(x)}
+          else if(token==='('||funcs[token]){if(token!=='('&&s[i++]!=='(')throw Error();const v=expr();if(s[i++]!==')')throw Error();a=token==='('?v:x=>funcs[token](v(x))}
+          else if(token===')')throw Error();
+          else a=token==='x'?x=>x:()=>token==='pi'?Math.PI:token==='e'?Math.E:Number(token);
+          while(i<s.length&&s[i]!==')'){
+            const implicit=/[a-z(]/.test(s[i]),op=implicit?'*':s[i],p={'+':1,'-':1,'*':2,'/':2,'^':3}[op];if(!p)throw Error();if(p<min)break;
+            if(!implicit)i++;const l=a,r=expr(p+(op==='^'?0:1));a=x=>op==='+'?l(x)+r(x):op==='-'?l(x)-r(x):op==='*'?l(x)*r(x):op==='/'?l(x)/r(x):l(x)**r(x);
+          }return a;
+        }const f=expr();if(i!==s.length)throw Error();return f;
+      }
+      function draw(){
+        c.clearRect(0,0,720,600);note.textContent='';let f;try{f=parse(field.value)}catch{note.textContent='فرمول و پرانتزها را بررسی کنید.';return}
+        c.font='21px Arial';c.fillStyle='#405476';c.textAlign='center';
+        for(let j=-6;j<=6;j++){
+          const x=360+j*60,y=300-j*60,t=String(+(range*j/6).toFixed(4));c.strokeStyle=j?'#dae4f4':'#45587c';c.lineWidth=j?1:2;c.beginPath();c.moveTo(x,0);c.lineTo(x,600);c.moveTo(0,y);c.lineTo(720,y);c.stroke();if(Math.abs(j)<6)c.fillText(t,x,325);if(j&&Math.abs(j)<5)c.fillText(t,315,y+6);
+        }
+        c.fillText('x',706,325);c.fillText('y',377,22);c.beginPath();c.strokeStyle='#2156db';c.lineWidth=4;let prev,visible=false;
+        for(let u=0;u<=720;u+=.5){const y=300-f((u-360)*range/360)*360/range;
+          if(Number.isFinite(y)&&Math.abs(y)<5000){if(y>=0&&y<=600)visible=true;if(Math.abs(y-prev)<500)c.lineTo(u,y);else c.moveTo(u,y)}prev=y;
+        }c.stroke();if(!visible)note.textContent='در این محدوده نقطه‌ای دیده نشد.';
+      }
+      for(const k of 'sin cos tan sqrt ln log 7 8 9 ( ) ^ 4 5 6 * / x 1 2 3 + - pi 0 . e abs exp ⌫ ← → پاک'.split(' ')){
+        const b=document.createElement('button');b.textContent=k;b.onclick=()=>{let a=field.selectionStart,z=field.selectionEnd;field.focus({preventScroll:true});
+          if(k==='پاک'){field.value='';draw();note.textContent='';return}
+          if(k==='←'||k==='→'){const pos=Math.max(0,a+(k==='←'?-1:1));field.setSelectionRange(pos,pos);return}
+          if(k==='⌫'&&a===z)a=Math.max(0,a-1);
+          field.setRangeText(k==='⌫'?'':k+(funcs[k]?'(':''),a,z,'end');
+        };panel.querySelector('#plotKeys').append(b);
+      }
+      field.setSelectionRange(6,6);panel.querySelector('#drawPlot').onclick=draw;
+      panel.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>{range=Math.min(384,Math.max(.09375,range*Number(b.dataset.scale)||6));draw()});
+    })();
+    </script>
     <main id="tab-engineering" class="hidden space-y-4">
       <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6 space-y-5">
         <div>
@@ -1547,7 +1606,8 @@ async function saveReport(format,q,d,status){
 
     function switchMainTab(tabName) {
       state.activeMainTab = tabName;
-      ["solver", "engineering", "history"].forEach((t) => {
+      if(tabName==='plot') document.getElementById('drawPlot').click();
+      ["solver", "engineering", "plot", "history"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
       document.querySelectorAll(".main-tab-btn").forEach((btn) => {
