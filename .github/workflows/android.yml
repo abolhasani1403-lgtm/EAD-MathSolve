@@ -20,11 +20,12 @@ jobs:
           java-version: '21'
       - name: Build release
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
           npm ci --no-audit --no-fund
           npx cap add android
+          cp MainActivity.java android/app/src/main/java/ir/ead/mathsolve/MainActivity.java
           cd android
-          sed -i -E 's/versionName "1.0"/versionName "3.1.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
+          sed -i -E 's/versionName "1.0"/versionName "3.2.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
           sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' app/src/main/AndroidManifest.xml
           bash gradlew :app:assembleRelease --no-daemon
       - name: Sign and verify
