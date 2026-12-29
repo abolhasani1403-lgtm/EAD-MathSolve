@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۴</title>
+  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۵</title>
+  <link rel="icon" href="ead.png">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -264,14 +265,14 @@ async function saveReport(format,q,d,status){
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md font-bold text-2xl shrink-0">
-            ∂
+            <img src="ead.png" width="48" height="48" alt="EAD">
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">حل‌کننده گام‌به‌گام ریاضی</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.4</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.5</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">متصل به GapGPT (Gemini & OpenAI)، OCR تصویری، موتور محلی ایمن و دفتر حل خط‌دار</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">از صورت سؤال تا جواب نهایی، همراه با توضیح مراحل حل</p>
           </div>
         </div>
 
@@ -306,6 +307,20 @@ async function saveReport(format,q,d,status){
         </button>
       </nav>
     </header>
+    <details style="background:white;border:1px solid #ccdafa;border-radius:18px;padding:12px 18px;color:#263860;font-size:14px;line-height:2.1">
+      <summary style="cursor:pointer;color:#303cab;font-weight:800">دربارهٔ برنامه و راهنمای استفاده</summary>
+      <h2 style="font-weight:bold;margin-top:12px">حل‌کنندهٔ ریاضی EAD</h2>
+      <p>این برنامه برای تمرین ریاضی و مرور روش حل طراحی شده است. می‌توانید یک فرمول بنویسید یا از روی عکس وارد کنید، مراحل حل را بخوانید و پاسخ را برای مرور یا چاپ نگه دارید. بخش ریاضیات مهندسی هم برای تمرین مشتق مادی، پیوستگی جریان و لاپلاسین استوانه‌ای است.</p>
+      <ol style="list-style:decimal;padding-inline-start:22px;margin:12px 0">
+        <li><b>سؤال را وارد کنید.</b> کادر صورت سؤال را لمس کنید و با کلیدهای خود برنامه عبارت را بسازید. برای شروع، یکی از مثال‌های آماده را امتحان کنید.</li>
+        <li><b>اگر عکس دارید،</b> تصویری روشن و نزدیک از یک سؤال انتخاب کنید. پس از تشخیص، توان‌ها، علامت‌ها و کسرها را با اصل سؤال مقایسه و در همان کادر اصلاح کنید.</li>
+        <li><b>روش حل را انتخاب کنید.</b> برای محاسبات ساده، موتور محلی را امتحان کنید. برای حل با هوش مصنوعی یا تشخیص عکس، اینترنت و کلید API لازم است. در تنظیمات GapGPT کلید را وارد کنید، مدل را انتخاب کنید و پس از تست اتصال، تنظیمات را ذخیره کنید. برای عکس، مدلی با قابلیت دریافت تصویر انتخاب کنید.</li>
+        <li><b>«حل کن» را بزنید.</b> مراحل را از بالا بخوانید. اگر کنار مرحله‌ای «چرا؟» دیدید، آن را لمس کنید تا دلیل آن مرحله را ببینید. پاسخ هوش مصنوعی ممکن است اشتباه باشد؛ نتیجه را با صورت سؤال بررسی کنید.</li>
+        <li><b>پاسخ را نگه دارید.</b> زیر جواب نهایی انتخاب کنید که توضیحات «چرا؟» هم ذخیره شوند یا نه. برای چاپ، گزینهٔ PDF را بزنید و در پنجرهٔ چاپ «ذخیره به‌صورت PDF» و کاغذ A4 را انتخاب کنید. برای حفظ ظاهر فرمول‌ها HTML و برای متن ساده TXT را بزنید.</li>
+        <li><b>برای مرور،</b> به تاریخچه بروید و مسئلهٔ قبلی را انتخاب کنید.</li>
+      </ol>
+      <p style="background:#eef4ff;border-radius:12px;padding:10px">در حالت هوش مصنوعی، سؤال یا عکس برای پردازش به سرویس آنلاین فرستاده می‌شود. اطلاعات شخصی را از تصویر حذف کنید و کلید API را در اختیار دیگران نگذارید.</p>
+    </details>
 
     <!-- Status / Toast Banner -->
     <div id="statusBanner" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium border flex items-start justify-between gap-3">
@@ -453,7 +468,8 @@ async function saveReport(format,q,d,status){
       </section>
 
       <!-- Solution Output (Lined Notebook Paper) -->
-      <section id="solutionSection" class="hidden notebook-paper rounded-3xl p-4 sm:p-6">
+      <div id="solutionSection" class="hidden space-y-4">
+      <section class="notebook-paper rounded-3xl p-4 sm:p-6">
         <div class="notebook-content space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blue-200/70">
             <div class="flex flex-wrap items-center gap-2">
@@ -481,16 +497,6 @@ async function saveReport(format,q,d,status){
           <div id="solutionStepsList" class="space-y-5"></div>
 
           <!-- Final Answer -->
-          <div id="reportTools" hidden style="padding:14px;background:#eef4ff;border-radius:16px">
-            <b>ذخیرهٔ پاسخ</b>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
-              <button type="button" data-save="pdf">چاپ و PDF · A4</button>
-              <button type="button" data-save="html">صفحهٔ وب (HTML)</button>
-              <button type="button" data-save="txt">متن (TXT)</button>
-            </div>
-            <label><input type="checkbox" id="withReasons" checked> دلایل «چرا؟» هم ذخیره شوند</label>
-            <div id="saveMsg" role="status" style="font-size:13px;color:#234983"></div>
-          </div>
           <div id="finalAnswerBlock" class="pt-4 border-t border-blue-200/70 space-y-2">
             <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">جواب نهایی:</h3>
             <div class="text-center py-2 overflow-x-auto">
@@ -500,6 +506,17 @@ async function saveReport(format,q,d,status){
           </div>
         </div>
       </section>
+      <div id="reportTools" hidden style="padding:14px;background:#eef4ff;border-radius:16px">
+            <b>ذخیرهٔ پاسخ</b>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+              <button type="button" data-save="pdf">چاپ و PDF · A4</button>
+              <button type="button" data-save="html">صفحهٔ وب (HTML)</button>
+              <button type="button" data-save="txt">متن (TXT)</button>
+            </div>
+            <label><input type="checkbox" id="withReasons" checked> دلایل «چرا؟» هم ذخیره شوند</label>
+            <div id="saveMsg" role="status" style="font-size:13px;color:#234983"></div>
+          </div>
+      </div>
     </main>
 
     <!-- ==================== TAB 2: ENGINEERING MATH ==================== -->

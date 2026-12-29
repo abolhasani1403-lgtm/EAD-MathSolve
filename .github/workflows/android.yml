@@ -42,8 +42,12 @@ jobs:
           npm ci --no-audit --no-fund
           npx cap add android
           cp MainActivity.java android/app/src/main/java/ir/ead/mathsolve/MainActivity.java
+          res=android/app/src/main/res
+          mkdir -p "$res/mipmap-nodpi"
+          cp www/ead.png "$res/mipmap-nodpi/ead.png"
+          sed -i -E 's|@mipmap/ic_launcher(_round)?"|@mipmap/ead"|g' android/app/src/main/AndroidManifest.xml
           cd android
-          sed -i -E 's/versionName "1.0"/versionName "3.4.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
+          sed -i -E 's/versionName "1.0"/versionName "3.5.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
           sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' app/src/main/AndroidManifest.xml
           bash gradlew :app:assembleRelease --no-daemon
       - name: Sign and verify
