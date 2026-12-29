@@ -49,8 +49,31 @@ public class MainActivity extends BridgeActivity {
                 });
                 return;
             }
+            if(android.os.Build.VERSION.SDK_INT>=29){
+                android.content.ContentResolver resolver=getContext().getContentResolver();
+                android.net.Uri uri=null;
+                try {
+                    android.content.ContentValues values=new android.content.ContentValues();
+                    values.put("_display_name",name+".txt");
+                    values.put("mime_type","text/plain");
+                    values.put("relative_path",android.os.Environment.DIRECTORY_DOWNLOADS+"/EAD MathSolve");
+                    values.put("is_pending",1);
+                    uri=resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
+                    if(uri==null)throw new java.io.IOException("Downloads unavailable");
+                    try(OutputStream out=resolver.openOutputStream(uri,"w")){
+                        out.write(call.getString("content").getBytes(StandardCharsets.UTF_8));
+                    }
+                    values.clear();values.put("is_pending",0);
+                    if(resolver.update(uri,values,null,null)<1)throw new java.io.IOException("Cannot publish TXT");
+                    JSObject done=new JSObject();done.put("saved",true);done.put("downloads",true);call.resolve(done);
+                }catch(Exception e){
+                    if(uri!=null)try{resolver.delete(uri,null,null);}catch(Exception ignored){}
+                    call.reject(e.toString());
+                }
+                return;
+            }
             Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType(ext.equals("html")?"text/html":"text/plain").putExtra(Intent.EXTRA_TITLE,name+"."+ext);
+                .setType("text/plain").putExtra(Intent.EXTRA_TITLE,name+".txt");
             startActivityForResult(call,intent,"writeFile");
         }
         @ActivityCallback private void writeFile(PluginCall call,ActivityResult result){
