@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۵</title>
+  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۶</title>
+<style>
+#appMenu{margin-top:12px;font-size:14px;color:#23365f;line-height:1.95}#appMenu summary{cursor:pointer;padding:10px 14px;font-weight:bold;border-radius:14px;background:#eef4ff;color:#234bbc}#appMenu>summary{width:fit-content;margin-right:auto}#appMenu>details,#appMenu>button{margin-top:9px}#appMenu strong{overflow-wrap:anywhere}#mathInput{display:block!important;width:100%!important;min-width:0;max-width:100%;box-sizing:border-box;min-height:84px;overflow-x:auto;direction:ltr;background:#f9fbff;border:2px solid #93b8fa}#tab-engineering label{display:block;color:#334a77;font-size:13px;line-height:1.8}#tab-engineering input{margin-top:4px}
+</style>
   <link rel="icon" href="ead.png">
 
   <!-- Tailwind CSS -->
@@ -270,18 +273,19 @@ async function saveReport(format,q,d,status){
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">حل‌کننده گام‌به‌گام ریاضی</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.5</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm" dir="ltr">EAD-V3.6</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">از صورت سؤال تا جواب نهایی، همراه با توضیح مراحل حل</p>
           </div>
         </div>
 
-        <!-- Settings Toggle Button -->
+      </div>
+      <details id="appMenu">
+        <summary>⚙ تنظیمات برنامه</summary>
         <button id="openSettingsBtn" type="button" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
           <span id="headerKeyDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          تنظیمات GapGPT
+          کلید API، مدل و تنظیمات اتصال
         </button>
-      </div>
 
       <!-- Active Model Summary Pill -->
       <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-slate-600">
@@ -293,6 +297,9 @@ async function saveReport(format,q,d,status){
         </span>
       </div>
 
+      <details id="examplesMenu"><summary>مثال‌های آماده</summary></details>
+      <details id="aboutMenu"><summary>دربارهٔ برنامه</summary></details>
+      </details>
       <!-- Main Navigation Tabs -->
       <nav class="mt-4 grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/70">
         <button data-main-tab="solver" class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm transition">
@@ -307,8 +314,8 @@ async function saveReport(format,q,d,status){
         </button>
       </nav>
     </header>
-    <details style="background:white;border:1px solid #ccdafa;border-radius:18px;padding:12px 18px;color:#263860;font-size:14px;line-height:2.1">
-      <summary style="cursor:pointer;color:#303cab;font-weight:800">دربارهٔ برنامه و راهنمای استفاده</summary>
+    <details id="usageGuide" style="background:white;border:1px solid #ccdafa;border-radius:18px;padding:12px 18px;color:#263860;font-size:14px;line-height:2.1">
+      <summary style="cursor:pointer;color:#303cab;font-weight:800">راهنمای استفاده</summary>
       <h2 style="font-weight:bold;margin-top:12px">حل‌کنندهٔ ریاضی EAD</h2>
       <p>این برنامه برای تمرین ریاضی و مرور روش حل طراحی شده است. می‌توانید یک فرمول بنویسید یا از روی عکس وارد کنید، مراحل حل را بخوانید و پاسخ را برای مرور یا چاپ نگه دارید. بخش ریاضیات مهندسی هم برای تمرین مشتق مادی، پیوستگی جریان و لاپلاسین استوانه‌ای است.</p>
       <ol style="list-style:decimal;padding-inline-start:22px;margin:12px 0">
@@ -316,7 +323,7 @@ async function saveReport(format,q,d,status){
         <li><b>اگر عکس دارید،</b> تصویری روشن و نزدیک از یک سؤال انتخاب کنید. پس از تشخیص، توان‌ها، علامت‌ها و کسرها را با اصل سؤال مقایسه و در همان کادر اصلاح کنید.</li>
         <li><b>روش حل را انتخاب کنید.</b> برای محاسبات ساده، موتور محلی را امتحان کنید. برای حل با هوش مصنوعی یا تشخیص عکس، اینترنت و کلید API لازم است. در تنظیمات GapGPT کلید را وارد کنید، مدل را انتخاب کنید و پس از تست اتصال، تنظیمات را ذخیره کنید. برای عکس، مدلی با قابلیت دریافت تصویر انتخاب کنید.</li>
         <li><b>«حل کن» را بزنید.</b> مراحل را از بالا بخوانید. اگر کنار مرحله‌ای «چرا؟» دیدید، آن را لمس کنید تا دلیل آن مرحله را ببینید. پاسخ هوش مصنوعی ممکن است اشتباه باشد؛ نتیجه را با صورت سؤال بررسی کنید.</li>
-        <li><b>پاسخ را نگه دارید.</b> زیر جواب نهایی انتخاب کنید که توضیحات «چرا؟» هم ذخیره شوند یا نه. برای چاپ، گزینهٔ PDF را بزنید و در پنجرهٔ چاپ «ذخیره به‌صورت PDF» و کاغذ A4 را انتخاب کنید. برای حفظ ظاهر فرمول‌ها HTML و برای متن ساده TXT را بزنید.</li>
+        <li><b>پاسخ را نگه دارید.</b> زیر جواب نهایی انتخاب کنید که توضیحات «چرا؟» هم ذخیره شوند یا نه. برای چاپ، گزینهٔ PDF را بزنید و در پنجرهٔ چاپ «ذخیره به‌صورت PDF» و کاغذ A4 را انتخاب کنید. برای ذخیرهٔ متن ساده TXT را بزنید.</li>
         <li><b>برای مرور،</b> به تاریخچه بروید و مسئلهٔ قبلی را انتخاب کنید.</li>
       </ol>
       <p style="background:#eef4ff;border-radius:12px;padding:10px">در حالت هوش مصنوعی، سؤال یا عکس برای پردازش به سرویس آنلاین فرستاده می‌شود. اطلاعات شخصی را از تصویر حذف کنید و کلید API را در اختیار دیگران نگذارید.</p>
@@ -510,7 +517,7 @@ async function saveReport(format,q,d,status){
             <b>ذخیرهٔ پاسخ</b>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
               <button type="button" data-save="pdf">چاپ و PDF · A4</button>
-              <button type="button" data-save="html">صفحهٔ وب (HTML)</button>
+
               <button type="button" data-save="txt">متن (TXT)</button>
             </div>
             <label><input type="checkbox" id="withReasons" checked> دلایل «چرا؟» هم ذخیره شوند</label>
@@ -1586,6 +1593,19 @@ async function saveReport(format,q,d,status){
 
     // ==================== EVENT BINDINGS ====================
     window.addEventListener("DOMContentLoaded", () => {
+      const menu=document.getElementById('appMenu'), guide=document.getElementById('usageGuide'), about=document.getElementById('aboutMenu');
+      about.append(guide.querySelector('h2'),guide.querySelector('p'));
+      menu.insertBefore(guide,about);
+      document.getElementById('examplesMenu').append(document.querySelector('.example-chip').parentElement);
+      for(const [id,text] of Object.entries({
+        engPhi:'φ(x,y,t) — کمیت مورد بررسی، مثل دمای سیال در مکان و زمان مشخص',
+        engU:'u — سرعت ذرهٔ سیال در راستای x',engV:'v — سرعت ذرهٔ سیال در راستای y',
+        contU:'u — مؤلفهٔ سرعت در راستای x؛ نسبت به x مشتق گرفته می‌شود.',
+        contV:'v — مؤلفهٔ سرعت در راستای y؛ نسبت به y مشتق گرفته می‌شود.',
+        contW:'w — مؤلفهٔ سرعت در راستای z؛ برای جریان دوبعدی در صفحهٔ xy صفر بگذارید.',
+        cylF:'f — تابعی مثل دما برحسب شعاع (r)، زاویه (theta) و ارتفاع (z)'
+      })) {const input=document.getElementById(id),label=document.createElement('label');label.htmlFor=id;label.textContent=text;input.before(label);}
+
       document.getElementById('mathInput').mathVirtualKeyboardPolicy='manual';
       loadSettings();
       renderKeyboard();
@@ -1639,7 +1659,10 @@ async function saveReport(format,q,d,status){
       // Quick Examples
       document.querySelectorAll(".example-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
+          menu.open=false;
+          switchMainTab('solver');
           document.getElementById("mathInput").value = chip.dataset.example;
+          document.getElementById('mathInput').scrollIntoView({block:'center'});
           document.getElementById("detectedTypeBadge").textContent = chip.textContent.trim();
         });
       });
