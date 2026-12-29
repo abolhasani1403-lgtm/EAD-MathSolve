@@ -18,14 +18,32 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Prepare Android SDK 35
+        run: |
+          set -eu
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          if [[ -f "$sdk/platforms/android-35/android.jar" && -x "$sdk/build-tools/35.0.0/apksigner" && -x "$sdk/build-tools/35.0.0/zipalign" ]]; then
+            echo 'Android 35 already installed'
+            exit 0
+          fi
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager=$(find "$sdk" -type f -name sdkmanager -executable | sort -V | tail -1)
+          fi
+          if [[ -z "$manager" ]]; then
+            echo '::error::Android SDK command-line tools missing from runner'
+            exit 1
+          fi
+          "$manager" --sdk_root="$sdk" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build release
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
           npm ci --no-audit --no-fund
           npx cap add android
           cp MainActivity.java android/app/src/main/java/ir/ead/mathsolve/MainActivity.java
           cd android
-          sed -i -E 's/versionName "1.0"/versionName "3.2.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
+          sed -i -E 's/versionName "1.0"/versionName "3.3.0"/;s/versionCode 1$/versionCode ${{ github.run_number }}/' app/build.gradle
           sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' app/src/main/AndroidManifest.xml
           bash gradlew :app:assembleRelease --no-daemon
       - name: Sign and verify

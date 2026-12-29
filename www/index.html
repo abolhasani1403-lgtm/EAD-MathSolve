@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۲</title>
+  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۳</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -266,7 +266,7 @@ async function saveReport(format,q,d,status){
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">حل‌کننده گام‌به‌گام ریاضی</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.2</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.3</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">متصل به GapGPT (Gemini & OpenAI)، OCR تصویری، موتور محلی ایمن و دفتر حل خط‌دار</p>
           </div>
@@ -600,6 +600,14 @@ async function saveReport(format,q,d,status){
             <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
             <option value="gemini-4-neon">gemini-4-neon</option>
           </optgroup>
+          <optgroup label="xAI (via GapGPT)">
+            <option value="grok-4.7">grok-4.7</option>
+          </optgroup>
+          <optgroup label="Anthropic (via GapGPT)">
+            <option value="claude-fable-5-2">claude-fable-5-2</option>
+            <option value="claude-opus-5-6">claude-opus-5-6</option>
+            <option value="claude-sonnet-5-6">claude-sonnet-5-6</option>
+          </optgroup>
           <optgroup label="OpenAI (via GapGPT)">
             <option value="gpt-6.1-terra">gpt-6.1-terra</option>
             <option value="gpt-6.2-sol">gpt-6.2-sol</option>
@@ -616,7 +624,7 @@ async function saveReport(format,q,d,status){
           <option value="/v1/responses">/v1/responses</option>
         </select>
         <p id="endpointHint" class="text-[11px] text-amber-700 font-medium hidden">
-          مدل‌های Gemini فقط از مسیر <code class="font-mono">/v1/chat/completions</code> پشتیبانی می‌کنند.
+          این مدل فقط از مسیر <code class="font-mono">/v1/chat/completions</code> پشتیبانی می‌کند.
         </p>
       </div>
 
@@ -823,8 +831,8 @@ async function saveReport(format,q,d,status){
       }
     }
 
-    function isGeminiModel(model) {
-      return GEMINI_MODELS.includes(model) || String(model).startsWith("gemini");
+    function chatOnly(model) {
+      return ["grok-4.7", "claude-fable-5-2"].includes(model) || GEMINI_MODELS.includes(model) || String(model).startsWith("gemini");
     }
 
     // ==================== SETTINGS PERSISTENCE ====================
@@ -835,7 +843,7 @@ async function saveReport(format,q,d,status){
           baseUrl: (saved.baseUrl || "https://api.gapgpt.app").replace(/\/+$/, ""),
           apiKey: saved.apiKey || "",
           model: saved.model || "gemini-4-hydrogen",
-          endpoint: saved.endpoint || "/v1/chat/completions"
+          endpoint: chatOnly(saved.model || "gemini-4-hydrogen") ? "/v1/chat/completions" : saved.endpoint || "/v1/chat/completions"
         };
       } catch {
         // ignore
@@ -873,7 +881,7 @@ async function saveReport(format,q,d,status){
       const responsesOpt = endpointSelect.querySelector('option[value="/v1/responses"]');
       const hint = document.getElementById("endpointHint");
 
-      if (isGeminiModel(model)) {
+      if (chatOnly(model)) {
         endpointSelect.value = "/v1/chat/completions";
         if (responsesOpt) responsesOpt.disabled = true;
         hint.classList.remove("hidden");
@@ -923,7 +931,7 @@ async function saveReport(format,q,d,status){
 
       const baseUrl = state.settings.baseUrl.replace(/\/+$/, "");
       const model = state.settings.model;
-      const endpoint = isGeminiModel(model) ? "/v1/chat/completions" : state.settings.endpoint;
+      const endpoint = chatOnly(model) ? "/v1/chat/completions" : state.settings.endpoint;
       const fullUrl = `${baseUrl}${endpoint}`;
       const dataUri = imageBase64 ? `data:${mimeType};base64,${imageBase64}` : null;
 
@@ -1720,9 +1728,7 @@ async function saveReport(format,q,d,status){
         state.settings.baseUrl = (document.getElementById("baseUrlInput").value || "https://api.gapgpt.app").replace(/\/+$/, "");
         state.settings.apiKey = document.getElementById("apiKeyInput").value.trim();
         state.settings.model = document.getElementById("modelSelect").value;
-        state.settings.endpoint = isGeminiModel(state.settings.model)
-          ? "/v1/chat/completions"
-          : document.getElementById("endpointSelect").value;
+        state.settings.endpoint = chatOnly(state.settings.model) ? "/v1/chat/completions" : document.getElementById("endpointSelect").value;
         saveSettingsToStorage();
         document.getElementById("settingsModal").classList.add("hidden");
         showBanner("تنظیمات GapGPT ذخیره شد.", "success");
@@ -1738,9 +1744,7 @@ async function saveReport(format,q,d,status){
         state.settings.baseUrl = (document.getElementById("baseUrlInput").value || "https://api.gapgpt.app").replace(/\/+$/, "");
         state.settings.apiKey = document.getElementById("apiKeyInput").value.trim();
         state.settings.model = document.getElementById("modelSelect").value;
-        state.settings.endpoint = isGeminiModel(state.settings.model)
-          ? "/v1/chat/completions"
-          : document.getElementById("endpointSelect").value;
+        state.settings.endpoint = chatOnly(state.settings.model) ? "/v1/chat/completions" : document.getElementById("endpointSelect").value;
         saveSettingsToStorage();
 
         box.className = "rounded-xl px-3.5 py-2.5 text-xs font-medium border bg-blue-50 border-blue-200 text-blue-900";
