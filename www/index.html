@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۳</title>
+  <title>حل‌کننده گام‌به‌گام ریاضی — نسخه ۳.۴</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -85,7 +85,8 @@ async function saveReport(format,q,d,status){
 </script>
 
   <!-- MathLive -->
-  <script defer src="https://unpkg.com/mathlive"></script>
+  <script src="mathlive.min.js"></script>
+
 
   <!-- Nerdamer (Local Symbolic Engine) -->
   <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
@@ -108,6 +109,8 @@ async function saveReport(format,q,d,status){
 
     /* MathLive Editor Styling */
     math-field {
+      display:block;
+      box-sizing:border-box;
       width: 100%;
       min-height: 78px;
       padding: 14px 18px;
@@ -266,7 +269,7 @@ async function saveReport(format,q,d,status){
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">حل‌کننده گام‌به‌گام ریاضی</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.3</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm">v3.4</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">متصل به GapGPT (Gemini & OpenAI)، OCR تصویری، موتور محلی ایمن و دفتر حل خط‌دار</p>
           </div>
@@ -384,12 +387,13 @@ async function saveReport(format,q,d,status){
       <!-- Editor & Controls Card -->
       <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="text-sm font-bold text-slate-800">صورت مسئله را با کیبورد زیر وارد یا اصلاح کنید:</label>
+          <label class="text-sm font-bold text-slate-800">صورت سؤال را با کلیدهای برنامه وارد کنید:</label>
           <span id="detectedTypeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">آماده ورود</span>
         </div>
 
+        <script>if(window.MathfieldElement){MathfieldElement.fontsDirectory=null;MathfieldElement.soundsDirectory=null;}</script>
         <!-- MathLive Field -->
-        <math-field id="mathInput" virtual-keyboard-mode="off"></math-field>
+        <math-field id="mathInput" dir="ltr" inputmode="none" math-virtual-keyboard-policy="manual" placeholder="x² + 2x = 3"></math-field>
 
         <!-- Yellow Review Banner (after OCR) -->
         <div id="ocrReviewBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-2.5 text-xs sm:text-sm font-medium text-amber-900 flex items-center justify-between gap-2">
@@ -1565,6 +1569,7 @@ async function saveReport(format,q,d,status){
 
     // ==================== EVENT BINDINGS ====================
     window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById('mathInput').mathVirtualKeyboardPolicy='manual';
       loadSettings();
       renderKeyboard();
       loadHistory();
